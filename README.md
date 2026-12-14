@@ -1,31 +1,52 @@
-# ExamMind AI – Intelligent Competitive Learning Assistant
+# 🧠 ExamMind AI – Intelligent Competitive Learning Assistant
 
-An AI-powered competitive exam learning platform built with **React 19 + Vite + Tailwind CSS + Recharts**, **FastAPI**, **PyMuPDF / python-docx / python-pptx**, **Sentence Transformers + ChromaDB**, **PostgreSQL + Alembic + SQLAlchemy**, and the **Google Gemini API**.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3-61DAFB?style=flat&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?style=flat&logo=vite&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=flat&logo=googlegemini&logoColor=white)
 
-No login or registration is required — the application runs as an open-access single-user / demo learning workspace with strict privacy isolation for the guest **Free AI Doubt Chat**.
-
----
-
-## Implemented Modules
-
-1. **Landing Page & Dark/Light Theme** (`Navbar.jsx`, `LandingPage.jsx`) — responsive navigation, animated hero, and persistent Dark/Light theme switching (`Settings` + navbar toggle).
-2. **Dashboard** (`Dashboard.jsx`) — quick-start workflow, uploaded document summary, and recent MCQ attempts.
-3. **Document Learning** (`DocumentUpload.jsx`, `TopicTeaching.jsx`, `McqSection.jsx`, `ChatbotSection.jsx`):
-   - Multi-format upload (**PDF**, **PPTX**, **DOCX**, **TXT**) with NUL-byte sanitization and Tamil PDF `ToUnicode` `'post'`-table recovery.
-   - AI topic & subtopic extraction (English, Tamil, Mixed).
-   - **Optional AI Voice Topic Tutor** (`RIO – Male Teacher` / `SRI – Female Teacher`, Play/Pause/Resume/Restart/Stop, `1x/1.5x/2x` speed, sentence highlighting, auto-scrolling, doubt Q&A, automatic English & Tamil neural/browser TTS).
-   - **MCQ Practice & Evaluation** (`Easy`/`Medium`/`Hard`, `5`/`10`/`15` questions, answer keys hidden before submission, step-by-step quiz navigation, explanations & source references).
-   - **Document RAG Chatbot** (multilingual ChromaDB retrieval with page/slide/chunk citations).
-4. **Personal AI Learning Assistant** (`PersonalAssistantSection.jsx`) — persistent PostgreSQL chat history (new chat, reopen, rename, delete, TXT/PDF export), personalized using real test scores, mastery, revision priorities, and uploaded documents (or scoped strictly to a selected document).
-5. **New's & Updates & Exam Calendar** (`UpdatesSection.jsx`) — live official portal sync for **TNPSC**, **UPSC**, **SSC**, and **TRB** (including `UG TRB`, `PG TRB`, `TNTET Paper I/II`, `Assistant Professor`, `Polytechnic Lecturer`), `Confirmed`/`Tentative`/`Expired` verification badges, update history, clickable official PDFs, and 6-hour scheduled background checking.
-6. **Free AI Exam Doubt Chat & Government Exam Career Guide** (`FreeDoubtChatSection.jsx`, `FloatingFreeChat.jsx`) — open-access English & Tamil chatbot + bottom-right floating widget, rate-limited (`20 req/min/IP`), and completely isolated from personal documents and test scores.
-7. **My Performance** (`PerformanceSection.jsx`) — real PostgreSQL analytics, Recharts accuracy/distribution charts, Strong/Average/Weak classifications (`>= 5` attempts rule), and test history.
-8. **Smart Revision Planner** (`RevisionPlannerSection.jsx`) — explainable daily/weekly revision tasks, 7-day calendar, priority badges, Mark Completed, revision history, and Quick Revision Test links.
-9. **Knowledge Mastery & Exam Readiness Estimate** (`MasterySection.jsx`) — topic-wise mastery (`Strong`, `Average`, `Needs Improvement`, `Insufficient Data`) and transparent educational readiness breakdown.
+An intelligent, full-stack competitive exam learning assistant powered by **Google Gemini AI**, **FastAPI**, **React**, **ChromaDB**, and **PostgreSQL**. The platform transforms study materials into structured topics, interactive voice lessons, adaptive MCQs, personalized study mentorship, and verified government exam updates — all without requiring login or registration.
 
 ---
 
-## Prerequisites
+## ✨ Key Features
+
+- 🧠 **Multi-Format Document Learning:** Upload **PDF**, **PPTX**, **DOCX**, and **TXT** files with automatic text extraction, NUL-byte sanitization, Tamil Unicode recovery, and AI topic/subtopic extraction.
+- 🎙️ **AI Voice Topic Tutor:** Interactive two-column lesson player featuring **RIO (Male)** and **SRI (Female)** voices, Play/Pause/Resume/Restart/Stop controls, `1x`/`1.5x`/`2x` playback speed, live sentence highlighting, and automatic English/Tamil voice adaptation.
+- 📈 **Adaptive MCQ Engine & Analytics:** Generate `Easy`, `Medium`, or `Hard` quizzes (`5`, `10`, or `15` questions) with hidden answer keys before submission, detailed explanations, source references, and Recharts performance analytics.
+- 💬 **Document RAG & Personal AI Assistant:** Query uploaded materials with ChromaDB-backed citations or chat with a personalized mentor grounded in your real test scores, weak topics, and revision priorities (with TXT/PDF export).
+- 🌐 **Free AI Exam Doubt Chat (English & Tamil):** Open-access guest chatbot with a floating widget, rate limiting, and Government Exam Career Guidance, strictly isolated from personal documents and test data.
+- 📰 **New's & Updates + Exam Calendar:** Automated 6-hour official portal sync for **TNPSC**, **UPSC**, **SSC**, and **TRB** (`UG TRB`, `PG TRB`, `TNTET Paper I/II`, `Assistant Professor`, `Polytechnic Lecturer`) with `Confirmed`, `Tentative`, and `Expired` verification badges.
+- 🗓️ **Smart Revision Planner & Knowledge Mastery:** Explainable daily/weekly revision schedules, 7-day calendar, task completion history, topic mastery levels (`Strong`, `Average`, `Needs Improvement`), and Exam Readiness Estimates.
+- 🎨 **Modern UI/UX:** Responsive desktop and mobile interface built with React, Vite, and Tailwind CSS, featuring a persistent Dark/Light theme switcher.
+
+---
+
+## 🛠️ Technology Stack
+
+### Backend
+
+- **Framework:** Python 3.12, FastAPI, Uvicorn
+- **Database & Migrations:** PostgreSQL 17, SQLAlchemy, Alembic (`0001`–`0006`)
+- **Document Processing:** PyMuPDF (`pymupdf`), `python-pptx`, `python-docx`
+- **Voice & Sync:** `edge-tts`, `httpx`
+
+### Frontend
+
+- **Framework:** React 19, Vite, JavaScript
+- **Styling & Charts:** Tailwind CSS v4, Lucide React, Recharts
+- **Linting:** `oxlint`
+
+### AI & Vector Search
+
+- **LLM:** Google Gemini API
+- **RAG & Embeddings:** LangChain, Sentence Transformers (`all-MiniLM-L6-v2`, `paraphrase-multilingual-MiniLM-L12-v2`), ChromaDB
+
+---
+
+## 📦 Prerequisites
 
 - **Python 3.10+** (tested on Python 3.12)
 - **Node.js 18+** & **npm**
@@ -34,7 +55,7 @@ No login or registration is required — the application runs as an open-access 
 
 ---
 
-## Local Installation & Setup
+## 🚀 Local Installation & Setup
 
 ### 1. Environment Variables
 Copy `.env.example` to `.env` in the project root:
@@ -66,7 +87,7 @@ cd ..
 
 ---
 
-## Running Locally
+## ▶️ Running Locally
 
 **Terminal 1 — FastAPI Backend (`http://127.0.0.1:8000`):**
 ```powershell
@@ -82,7 +103,7 @@ npm run dev -- --port 5173
 
 ---
 
-## Production Build & Deployment Guide
+## 🌐 Production Build & Deployment Guide
 
 ### Frontend Production Build
 ```powershell
@@ -101,11 +122,11 @@ cd backend
 alembic upgrade head
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
 ```
-> Note: Use `--workers 1` (or configure an external scheduler) so the 6-hour official exam sync loop and in-memory guest rate limiter run in a single process.
+> **Note:** Use `--workers 1` (or configure an external scheduler) so the 6-hour official exam sync loop and in-memory guest rate limiter run in a single process.
 
 ### Persistent Storage & Hosting Requirements
-**Important:** Do **not** deploy the backend to ephemeral free-tier containers without persistent disk/volumes:
+Do **not** deploy the backend to ephemeral free-tier containers without persistent disk/volumes:
 - **PostgreSQL:** Use a managed PostgreSQL instance (`DATABASE_URL=postgresql://...`).
-- **Uploaded Documents (`UPLOAD_DIR`):** Mount a persistent volume (e.g. `UPLOAD_DIR=/data/uploads`).
-- **ChromaDB Vectors (`CHROMA_DIR`):** Mount a persistent volume (e.g. `CHROMA_DIR=/data/chroma_db`).
+- **Uploaded Documents (`UPLOAD_DIR`):** Mount a persistent volume (e.g., `UPLOAD_DIR=/data/uploads`).
+- **ChromaDB Vectors (`CHROMA_DIR`):** Mount a persistent volume (e.g., `CHROMA_DIR=/data/chroma_db`).
 - **CORS & Secrets:** Set `FRONTEND_ORIGIN=https://your-frontend-domain.com` in backend environment variables. Never commit `.env` or expose `GEMINI_API_KEY` / `DATABASE_URL` in frontend code.
