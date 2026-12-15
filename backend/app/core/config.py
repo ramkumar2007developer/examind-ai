@@ -30,6 +30,10 @@ class Settings:
 
 
 settings = Settings()
-settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-settings.CHROMA_DIR.mkdir(parents=True, exist_ok=True)
+for _storage_dir in (settings.UPLOAD_DIR, settings.CHROMA_DIR):
+    try:
+        _storage_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        # During Render preDeployCommand, persistent disk mountPath may not exist yet.
+        pass
 

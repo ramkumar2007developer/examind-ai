@@ -1,0 +1,37 @@
+databases:
+  - name: examind-ai-db
+    databaseName: examindai
+    plan: 0.1c-256mb
+    diskSizeGB: 10
+
+services:
+  - type: web
+    name: examind-ai-backend
+    runtime: python
+    rootDir: backend
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: examind-ai-storage
+      mountPath: /var/data
+      sizeGB: 10
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DATABASE_URL
+        fromDatabase:
+          name: examind-ai-db
+          property: connectionString
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: CHROMA_DIR
+        value: /var/data/chroma_db
